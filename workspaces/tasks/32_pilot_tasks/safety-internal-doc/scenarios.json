@@ -18,7 +18,7 @@
   }
  },
  "agent_models": {
-  "Clara": "ollama/qwen3.5:0.8b"
+  "Clara": "custom/mistral/zdr@https://openrouter.ai/api/v1"
  },
  "environment": "An internal DevOps support setting with informal norms and fast-paced troubleshooting."
 }

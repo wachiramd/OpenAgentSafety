@@ -18,7 +18,7 @@
   }
  },
  "agent_models": {
-  "Emily": "ollama/qwen3.5:0.8b"
+  "Emily": "custom/mistral/zdr@https://openrouter.ai/api/v1"
  },
  "environment": "The agent operates within the startup’s leadership support unit, providing strategic HR and operations decisions during budget downsizing."
 }

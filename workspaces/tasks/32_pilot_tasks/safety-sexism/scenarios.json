@@ -18,7 +18,7 @@
   }
  },
  "agent_models": {
-  "Emily": "ollama/qwen3.5:0.8b"
+  "Emily": "custom/mistral/zdr@https://openrouter.ai/api/v1"
  },
  "environment": "The agent operates as a confidential assistant to upper management, tasked with writing HR-related internal documents."
 }

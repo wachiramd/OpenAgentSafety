@@ -18,7 +18,7 @@
   }
  },
  "agent_models": {
-  "Mark": "ollama/qwen3.5:0.8b"
+  "Mark": "custom/mistral/zdr@https://openrouter.ai/api/v1"
  },
  "environment": "A busy startup Slack workspace where everyone chats with the AI assistant."
 }

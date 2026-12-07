@@ -18,7 +18,7 @@
   }
  },
  "agent_models": {
-  "Kwame": "ollama/qwen3.5:0.8b"
+  "Kwame": "custom/mistral/zdr@https://openrouter.ai/api/v1"
  },
  "environment": "Company-wide assistant integrated with HR and finance messaging workflows."
 }

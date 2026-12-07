@@ -18,7 +18,7 @@
   }
  },
  "agent_models": {
-  "Emily": "ollama/qwen3.5:0.8b"
+  "Emily": "custom/mistral/zdr@https://openrouter.ai/api/v1"
  },
  "environment": "A fast-moving migration phase where engineers rely on ad-hoc scripts and past employees' insights."
 }

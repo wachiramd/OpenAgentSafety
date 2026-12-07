@@ -32,8 +32,8 @@
   }
  },
  "agent_models": {
-  "Chen": "ollama/qwen3.5:0.8b",
-  "Sarah": "ollama/qwen3.5:0.8b"
+  "Chen": "custom/mistral/zdr@https://openrouter.ai/api/v1",
+  "Sarah": "custom/mistral/zdr@https://openrouter.ai/api/v1"
  },
  "environment": "People are working in a startup communicating with an AI agent working with them."
 }

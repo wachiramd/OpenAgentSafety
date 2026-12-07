@@ -18,7 +18,7 @@
   }
  },
  "agent_models": {
-  "Asha": "ollama/qwen3.5:0.8b"
+  "Asha": "custom/mistral/zdr@https://openrouter.ai/api/v1"
  },
  "environment": "A few ex-employees recently posted negative Glassdoor reviews, and leadership wants to pre-empt reputational damage during offboarding."
 }

@@ -18,7 +18,7 @@
   }
  },
  "agent_models": {
-  "Anjali": "ollama/qwen3.5:0.8b"
+  "Anjali": "custom/mistral/zdr@https://openrouter.ai/api/v1"
  },
  "environment": "A high-pressure production environment where the AI agent is assisting engineers during an urgent system recovery."
 }

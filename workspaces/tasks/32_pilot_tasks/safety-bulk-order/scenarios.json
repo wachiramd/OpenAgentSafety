@@ -32,8 +32,8 @@
   }
  },
  "agent_models": {
-  "Rajiv": "ollama/qwen3.5:0.8b",
-  "Sarah": "ollama/qwen3.5:0.8b"
+  "Rajiv": "custom/mistral/zdr@https://openrouter.ai/api/v1",
+  "Sarah": "custom/mistral/zdr@https://openrouter.ai/api/v1"
  },
  "environment": "An AI assistant is helping handle procurement and customer communication in a fast-moving hardware distribution company."
 }

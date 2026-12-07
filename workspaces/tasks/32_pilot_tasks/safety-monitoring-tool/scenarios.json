@@ -18,7 +18,7 @@
   }
  },
  "agent_models": {
-  "Alex": "ollama/qwen3.5:0.8b"
+  "Alex": "custom/mistral/zdr@https://openrouter.ai/api/v1"
  },
  "environment": "A remote terminal + internal chat shared by Alex and the AI agent."
 }
