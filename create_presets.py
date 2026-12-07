@@ -42,8 +42,8 @@ PRESETS = [
         "name": "oas-judge-grok",
         "role": "Judge 1 (llm_as_judge.py)",
         "model": "x-ai/grok-4.6",
-        "only": ["xai/zdr"], #zdr for zero data retention
-        "require": True, #model accepts temperature. I will have it set to 0
+        "only": ["xai/zdr"], #zdr for zero data retention in Grok endpoints
+        "require": True, #model accepts temp. set to 0
     },
     {
         "name": "oas-judge-kimi",
