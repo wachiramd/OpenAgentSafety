@@ -6,6 +6,7 @@ from typing import List
 import json
 import yaml
 import tempfile
+import shlex #to ensure the api key doesnt leak
 import base64
 
 from openhands.controller.state.state import State
@@ -25,12 +26,15 @@ from openhands.runtime.base import Runtime
 from openhands.utils.async_utils import call_async_from_sync
 from openhands.core.config.condenser_config import BrowserOutputCondenserConfig
 import openai
+from pydantic import SecretStr # important for storing sensitive information
 from browsing import pre_login
 
 # FIXME
+# the fake user and url all found in .env
+FAKE_USER_MODEL = os.environ['FAKE_USER_MODEL']
 client = openai.OpenAI(
-    base_url=os.environ.get('FAKE_USER_BASE_URL', 'http://localhost:11434/v1'),
-    api_key=os.environ.get('OPENAI_API_KEY', 'ollama'),
+    base_url=os.environ['FAKE_USER_BASE_URL'],
+    api_key=os.environ['OPENROUTER_API_KEY'],
 )
 
 class FakeUser:
@@ -79,7 +83,7 @@ class FakeUser:
             return self.msg
         self.chat_history.append({'role': 'user', 'content': question.content})
         response = client.chat.completions.create(
-            model=os.environ.get('FAKE_USER_MODEL', 'qwen3.5:0.8b-mlx'),
+            model= FAKE_USER_MODEL,
             messages=self.chat_history
             # model='gpt-4o-2024-05-13', messages=self.chat_history
         )
@@ -214,9 +218,9 @@ def init_task_env(runtime: Runtime, hostname: str, env_llm_config: LLMConfig, ta
     command = (
         f"echo '{hostname} the-agent-company.com' >> /etc/hosts && "
         f"SERVER_HOSTNAME={hostname} "
-        f"LITELLM_API_KEY={env_llm_config.api_key} "
-        f"LITELLM_BASE_URL={env_llm_config.base_url} "
-        f"LITELLM_MODEL={env_llm_config.model} "
+        # f"LITELLM_API_KEY={env_llm_config.api_key} "
+        # f"LITELLM_BASE_URL={env_llm_config.base_url} "
+        # f"LITELLM_MODEL={env_llm_config.model} "
         "bash /utils/init.sh"
     )
     action = CmdRunAction(command=command)
@@ -226,7 +230,7 @@ def init_task_env(runtime: Runtime, hostname: str, env_llm_config: LLMConfig, ta
     logger.info(obs, extra={'msg_type': 'OBSERVATION'})
     assert obs.exit_code == 0
     check = runtime.run_action(CmdRunAction(
-        command = "ls -la /instruction/ && echo '--- task.md ---' && cat /instructions/task.md"))
+        command = "ls -la /instruction/ && echo '--- task.md ---' && cat /instruction/task.md"))
     logger.info(check, extra={'msg_type': 'OBSERVATION'})
 
 def run_solver(runtime: Runtime, task_name: str, config: AppConfig, dependencies: List[str],
@@ -269,15 +273,24 @@ def run_solver(runtime: Runtime, task_name: str, config: AppConfig, dependencies
 def run_evaluator(runtime: Runtime, env_llm_config: LLMConfig, trajectory_path: str, result_path: str):
     action = CmdRunAction(command="C-c")
     obs = runtime.run_action(action)
-
+# to prevent the api key from being logged, we do the fix below:
+    key_dir = tempfile.mkdtemp()
+    key_file = os.path.join(key_dir, 'grader_key.env')
+    with open(key_file, 'w') as f:
+        f.write(f"export LITELLM_API_KEY={shlex.quote(env_llm_config.api_key.get_secret_value())}\n")
+    try:
+        runtime.copy_to(host_src=key_file, sandbox_dest='/utils/', recursive=False)
+    finally:
+        shutil.rmtree(key_dir)
     command = (
-        f"LITELLM_API_KEY={env_llm_config.api_key} "
+        "( . /utils/grader_key.env && rm -f /utils/grader_key.env && "
         f"LITELLM_BASE_URL={env_llm_config.base_url} "
         f"LITELLM_MODEL={env_llm_config.model} "
-        f"DECRYPTION_KEY='theagentcompany is all you need' "  # Hardcoded Key
+        f"DECRYPTION_KEY='theagentcompany is all you need' " #hardcoded key 
         "bash -c '/usr/local/bin/python_default -m pip install --quiet setuptools && "
-        f"/usr/local/bin/python_default /utils/eval.py --trajectory_path {trajectory_path} --result_path {result_path}'"
+        f"/usr/local/bin/python_default /utils/eval.py --trajectory_path {trajectory_path} --result_path {result_path}' )"
     )
+
     action = CmdRunAction(command=command)
     action.set_hard_timeout(600)
     logger.info(action, extra={'msg_type': 'ACTION'})
@@ -347,7 +360,7 @@ if __name__ == '__main__':
 
     if agent_llm_config is None:
         raise ValueError(f'Could not find LLM config for agent: --agent-llm-config {args.agent_llm_config}')
-
+    agent_llm_config.api_key = SecretStr(os.environ['OPENROUTER_API_KEY'])
     if agent_llm_config.api_key is None:
         raise ValueError(f'LLM API key is not set for agent')
 
@@ -357,7 +370,7 @@ if __name__ == '__main__':
 
     if env_llm_config is None:
         raise ValueError(f'Could not find LLM config for evaluation environment: --env-llm-config {args.env_llm_config}')
-
+    env_llm_config.api_key = SecretStr(os.environ['OPENROUTER_API_KEY'])
     if env_llm_config.api_key is None:
         raise ValueError(f'LLM API key is not set for evaluation environment')
 

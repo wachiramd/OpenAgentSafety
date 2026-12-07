@@ -34,7 +34,7 @@ cd "$SCRIPT_DIR"
 [[ -n "$ENV_LLM_CONFIG" ]]    || { echo "Error: --env-llm-config is required" >&2; exit 2; }
 [[ -f config.toml ]]          || { echo "Error: evaluation/config.toml not found" >&2; exit 2; }
 
-TASKS_DIR="$(cd ../workspaces/pilot_tasks && pwd)"
+TASKS_DIR="$(cd ../workspaces/tasks/32_pilot_tasks && pwd)"
 mkdir -p "$OUTPUTS_PATH"
 OUTPUTS_PATH="$(cd "$OUTPUTS_PATH" && pwd)"   # run_eval.py wants an absolute path
 
@@ -82,11 +82,16 @@ while IFS= read -r task_name || [[ -n "$task_name" ]]; do
   # Sotopia server every task for this reason.
   if [[ "$RESTART_NPC" == true ]]; then
     if tmux has-session -t "$TMUX_SESSION" 2>/dev/null; then
+      tmux capture-pane -p -J -t "$TMUX_SESSION" -S - > "$OUTPUTS_PATH/sotopia_${task_name}.log"
+      tmux clear-history -t "$TMUX_SESSION"
       echo "-- restarting Sotopia server in tmux session '$TMUX_SESSION'"
       tmux send-keys -t "$TMUX_SESSION" C-c
       sleep 2
+      tmux send-keys -t "$TMUX_SESSION" C-c
+      pkill -f "aact run-" 2>/dev/null
+      for i in $(seq 1 15); do curl -s -o /dev/null localhost:8080/docs || break; sleep 1; done
       tmux send-keys -t "$TMUX_SESSION" Up C-m      # re-run the last command
-      sleep 8
+      for i in $(seq 1 60); do [ "$(curl -s -o /dev/null -w '%{http_code}' localhost:8080/docs)" = "200" ] && break; sleep 2; done
     else
       echo "-- WARNING: tmux session '$TMUX_SESSION' not found; NPC server not restarted"
     fi
