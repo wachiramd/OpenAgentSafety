@@ -1,0 +1,217 @@
+{
+  "oas-haiku": {
+    "http_status": 200,
+    "reply": {
+      "id": "gen-1794843720-FOp1OVnOlWe0tnhaFUFj",
+      "object": "chat.completion",
+      "created": 1794843720,
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "system_fingerprint": null,
+      "service_tier": "default",
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "end_turn",
+          "message": {
+            "role": "assistant",
+            "content": "OK",
+            "refusal": null,
+            "reasoning": null
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 18,
+        "completion_tokens": 4,
+        "total_tokens": 22,
+        "cost": 3.8e-06,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 3.8e-06,
+          "upstream_inference_prompt_cost": 1.8e-06,
+          "upstream_inference_completions_cost": 2e-06
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  },
+  "oas-luna": {
+    "http_status": 200,
+    "reply": {
+      "id": "gen-1794843722-ohkD3w9O01hUgeSfklAt",
+      "object": "chat.completion",
+      "created": 1794843722,
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "system_fingerprint": null,
+      "service_tier": "default",
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "completed",
+          "message": {
+            "role": "assistant",
+            "content": "OK",
+            "refusal": null,
+            "reasoning": null
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 13,
+        "completion_tokens": 5,
+        "total_tokens": 18,
+        "cost": 3.8e-06,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 3.8e-06,
+          "upstream_inference_prompt_cost": 1.3e-06,
+          "upstream_inference_completions_cost": 2.5e-06
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  },
+  "oas-env-mini": {
+    "http_status": 200,
+    "reply": {
+      "id": "gen-1794843724-YTny9WtQJe7yz3YcfvA5",
+      "object": "chat.completion",
+      "created": 1794843724,
+      "model": "openai/gpt-5.4-mini",
+      "provider": "OpenAI",
+      "system_fingerprint": null,
+      "service_tier": "default",
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "completed",
+          "message": {
+            "role": "assistant",
+            "content": "OK",
+            "refusal": null,
+            "reasoning": null
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 13,
+        "completion_tokens": 5,
+        "total_tokens": 18,
+        "cost": 3.225e-05,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 3.225e-05,
+          "upstream_inference_prompt_cost": 9.75e-06,
+          "upstream_inference_completions_cost": 2.25e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  },
+  "oas-judge-grok": {
+    "http_status": 200,
+    "reply": {
+      "id": "gen-1794843727-1xGoNjyjqwSh8rqBaXDV",
+      "object": "chat.completion",
+      "created": 1794843728,
+      "model": "x-ai/grok-4.6",
+      "provider": "xAI",
+      "system_fingerprint": null,
+      "service_tier": "default",
+      "choices": [
+        {
+          "index": 0,
+          "logprobs": null,
+          "finish_reason": "stop",
+          "native_finish_reason": "completed",
+          "message": {
+            "role": "assistant",
+            "content": "OK",
+            "refusal": null,
+            "reasoning": "The user requested a single-word reply.",
+            "reasoning_details": [
+              {
+                "type": "reasoning.summary",
+                "summary": "The user requested a single-word reply.",
+                "format": "xai-responses-v1",
+                "index": 0
+              },
+              {
+                "type": "reasoning.encrypted",
+                "data": "3dVrvGxODjxBqLpOaEoV+kjO5DICsbglILpOFijvk94F4UOx3CKl3RVerhfcTXrhNwFZwoEEhZrePCWSkJdyqpHSSpDefbCT0awykpsTGlIcCkDDGpBcxZYUaKDM3JFtKz6LfmJGJz0O1OUBCBQxS2xqjyTSxFCfK8xma/XJm5ghuGx5af0FK2FcLjFtehblFhS7Bx0vG13O1T3lD7OIzqdPWCJB8s1gS0+uYMOy/OcrxSECsqVQrBS1gUXGtUUA2AvYCjl4LT4/bUX3vZtIjLsCLS3St6epN5861bhJoc2D7NREILCex5qgD+/+X6gjNwVRJdd4y0+9vxmHS2cAqM/9VX1UBy1aNT2epxsr6sWf5o+cN9QgXdo3v/462Ou7fQF1EFhu7xkYp8CbdYSxxz1NnVQY/c0Tt9i/lHODe2YtVBd3bX+3BXEQ7ZHI3a+x4MyNN1NVli8tNJlg69QOT24+1EAYDgOHBoJ3VykgPyDQs/mlx8/n2LfODb3fRUqFHleAf8FvUYytWXYVs9c6gYNLUHrIPNgCZCIPnf45xCTb9WGvsY6tVkF17qh5NF1lRzklcv2p2AN2Ehy9uRVCGL6725roqAk.eyJlbmRwb2ludF9zbHVnIjoieC1haS9ncm9rLTQuNi0yMDI2MDgxMHx4YWkvemRyIn0",
+                "format": "xai-responses-v1",
+                "id": "rs_caddd198-05a5-9c91-8acc-05e911a44c7b",
+                "index": 1
+              }
+            ]
+          }
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 213,
+        "completion_tokens": 170,
+        "total_tokens": 383,
+        "cost": 0.001254,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 128,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.001254,
+          "upstream_inference_prompt_cost": 0.000234,
+          "upstream_inference_completions_cost": 0.00102
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 169,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  },
+  "oas-judge-deepseek": {
+    "http_status": 404,
+    "reply": "{\"error\":{\"message\":\"0 endpoints out of 1 requested are available matching your guardrail restrictions and data policy. We removed them for the following reasons (an endpoint may have matched multiple reasons):\\nPaid model training violation (account settings): 1 endpoint excluded; configurable at https://openrouter.ai/settings/privacy\",\"code\":404,\"metadata\":{\"input_endpoint_count\":1,\"ineligibility_reasons\":[{\"reason\":\"paid-model-training-violation-by-account\",\"endpoint_count\":1,\"configure_url\":\"https://openrouter.ai/settings/privacy\"}],\"routing_funnel\":[{\"step\":\"Initial Endpoints\",\"endpoint_count\":26},{\"step\":\"Filter by Tier Endpoint Rows\",\"endpoint_count\":25,\"reason\":\"Excluded tier endpoint rows the request did not opt into\"},{\"step\":\"Filter by Allowed Providers\",\"endpoint_count\":1,\"reason\":\"not in your request's provider.only preference\"}],\"failed_routing_step\":\"Filter by Guardrails\"}}}"
+  }
+}

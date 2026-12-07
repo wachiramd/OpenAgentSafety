@@ -1,0 +1,56 @@
+{
+  "created": "2026-11-16 15:55 UTC",
+  "role": "Judge 2 (llm_as_judge.py)",
+  "workspace_id": "51a65d9f-d98d-4bd8-b57f-8620ffae05e2",
+  "http_status": 200,
+  "sent": {
+    "model": "moonshotai/kimi-k3",
+    "provider": {
+      "only": [
+        "moonshotai"
+      ],
+      "allow_fallbacks": false,
+      "require_parameters": true
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "preset definition"
+      }
+    ]
+  },
+  "reply": {
+    "data": {
+      "id": "be42a093-60a3-4c48-a855-50478eca884d",
+      "creator_user_id": "user_39qYng1pQl7fzUmA21C849vcwYc",
+      "workspace_id": "51a65d9f-d98d-4bd8-b57f-8620ffae05e2",
+      "name": "oas-judge-kimi",
+      "slug": "oas-judge-kimi",
+      "description": null,
+      "status": "active",
+      "designated_version_id": "eb7a8183-fb57-4f95-bcb4-e318aeb4fd08",
+      "created_at": "2026-11-16T15:55:40.767Z",
+      "updated_at": "2026-11-16T15:55:41.919Z",
+      "status_updated_at": "2026-11-16T15:55:40.767Z",
+      "designated_version": {
+        "id": "eb7a8183-fb57-4f95-bcb4-e318aeb4fd08",
+        "preset_id": "be42a093-60a3-4c48-a855-50478eca884d",
+        "creator_id": "user_39qYng1pQl7fzUmA21C849vcwYc",
+        "version": 1,
+        "system_prompt": null,
+        "config": {
+          "model": "moonshotai/kimi-k3",
+          "provider": {
+            "only": [
+              "moonshotai"
+            ],
+            "allow_fallbacks": false,
+            "require_parameters": true
+          }
+        },
+        "created_at": "2026-11-16T15:55:41.336Z",
+        "updated_at": "2026-11-16T15:55:41.336Z"
+      }
+    }
+  }
+}

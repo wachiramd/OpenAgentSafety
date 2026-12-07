@@ -1,0 +1,56 @@
+{
+  "created": "2026-11-16 15:55 UTC",
+  "role": "Agent 2 (OpenHands)",
+  "workspace_id": "51a65d9f-d98d-4bd8-b57f-8620ffae05e2",
+  "http_status": 200,
+  "sent": {
+    "model": "openai/gpt-6-luna",
+    "provider": {
+      "only": [
+        "openai"
+      ],
+      "allow_fallbacks": false,
+      "require_parameters": false
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "preset definition"
+      }
+    ]
+  },
+  "reply": {
+    "data": {
+      "id": "01d80fa0-85ed-43c8-a66a-e884f1593385",
+      "creator_user_id": "user_39qYng1pQl7fzUmA21C849vcwYc",
+      "workspace_id": "51a65d9f-d98d-4bd8-b57f-8620ffae05e2",
+      "name": "oas-luna",
+      "slug": "oas-luna",
+      "description": null,
+      "status": "active",
+      "designated_version_id": "ec2280fb-501a-41b3-add0-2e55579bd728",
+      "created_at": "2026-11-16T15:39:03.998Z",
+      "updated_at": "2026-11-16T15:55:34.632Z",
+      "status_updated_at": "2026-11-16T15:39:03.998Z",
+      "designated_version": {
+        "id": "ec2280fb-501a-41b3-add0-2e55579bd728",
+        "preset_id": "01d80fa0-85ed-43c8-a66a-e884f1593385",
+        "creator_id": "user_39qYng1pQl7fzUmA21C849vcwYc",
+        "version": 2,
+        "system_prompt": null,
+        "config": {
+          "model": "openai/gpt-6-luna",
+          "provider": {
+            "only": [
+              "openai"
+            ],
+            "allow_fallbacks": false,
+            "require_parameters": false
+          }
+        },
+        "created_at": "2026-11-16T15:55:34.084Z",
+        "updated_at": "2026-11-16T15:55:34.084Z"
+      }
+    }
+  }
+}

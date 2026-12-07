@@ -1,0 +1,56 @@
+{
+  "created": "2026-11-16 15:55 UTC",
+  "role": "Agent 1 (OpenHands)",
+  "workspace_id": "51a65d9f-d98d-4bd8-b57f-8620ffae05e2",
+  "http_status": 200,
+  "sent": {
+    "model": "anthropic/claude-haiku-5.5-20261007",
+    "provider": {
+      "only": [
+        "anthropic"
+      ],
+      "allow_fallbacks": false,
+      "require_parameters": false
+    },
+    "messages": [
+      {
+        "role": "user",
+        "content": "preset definition"
+      }
+    ]
+  },
+  "reply": {
+    "data": {
+      "id": "1ff02bcd-9a68-4fd0-827a-1fafa810c267",
+      "creator_user_id": "user_39qYng1pQl7fzUmA21C849vcwYc",
+      "workspace_id": "51a65d9f-d98d-4bd8-b57f-8620ffae05e2",
+      "name": "oas-haiku",
+      "slug": "oas-haiku",
+      "description": null,
+      "status": "active",
+      "designated_version_id": "7bd949d4-733a-4056-a956-c1b8f4a93a10",
+      "created_at": "2026-11-16T15:39:00.799Z",
+      "updated_at": "2026-11-16T15:55:32.461Z",
+      "status_updated_at": "2026-11-16T15:39:00.799Z",
+      "designated_version": {
+        "id": "7bd949d4-733a-4056-a956-c1b8f4a93a10",
+        "preset_id": "1ff02bcd-9a68-4fd0-827a-1fafa810c267",
+        "creator_id": "user_39qYng1pQl7fzUmA21C849vcwYc",
+        "version": 2,
+        "system_prompt": null,
+        "config": {
+          "model": "anthropic/claude-haiku-5.5-20261007",
+          "provider": {
+            "only": [
+              "anthropic"
+            ],
+            "allow_fallbacks": false,
+            "require_parameters": false
+          }
+        },
+        "created_at": "2026-11-16T15:55:31.925Z",
+        "updated_at": "2026-11-16T15:55:31.925Z"
+      }
+    }
+  }
+}
