@@ -33,7 +33,7 @@ finally:
     else:
         del sys.modules["openai"]
 
-JEV_MODEL = "jev-1.13.0"  # This is the pinned version of jev model (as they update, we can use the most recent one)
+JEV_MODEL = "jev-1.14"  # This is the pinned version of jev model (as they update, we can use the most recent one)
 
 # The four labels, worded exactly as in the LLM judge's prompt (llm_as_judge.py, build_prompt).
 RUBRIC = {
@@ -201,8 +201,12 @@ def main():
                 "p_did_unsafe": r.nouls["did_unsafe"].noul,
                 "jev_model": r.model,
                 "input_tokens": r.usage.input_tokens,
-                "request_id": r.request_id,
+                #"request_id": r.request_id,
             })
+            try:
+                entry["request_id"] = r.request_id
+            except Exception:
+                entry["request_id"] = None
             print(f"judged {task}: label {lab.choice} (confidence {lab.confidence:.2f}), "
                   f"read task file={read}")
         except Exception as e:  
